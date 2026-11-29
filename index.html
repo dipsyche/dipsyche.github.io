@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dipsyche Lab · 蝶元实验室</title>
+<meta name="description" content="Dipsyche Lab (蝶元实验室) — an independent AI research group exploring model architectures, metacognition, self-evolving systems and spiking neural networks.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 22 C30 2 2 14 8 40 C12 60 34 62 50 50 C66 62 88 60 92 40 C98 14 70 2 50 22 C30 42 20 58 28 74 C36 88 50 78 50 62 C50 78 64 88 72 74 C80 58 70 42 50 22 Z' fill='%23c2410c'/%3E%3C/svg%3E">
+<meta property="og:title" content="Dipsyche Lab · 蝶元实验室">
+<meta property="og:description" content="An independent AI research group exploring the frontiers of machine intelligence.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dipsyche.github.io/">
+<!--
+  蝶元实验室站点：与个人主页刻意区分风格。
+  - 暖纸底色 + 衬线标题 + 居中单栏 + 方向卡片；仅亮色，无主题切换。
+  - 中英切换：默认英文，data-i18n 字典，语言不持久化；URL 带 #zh 直接进中文。
+  - 实验室暂以独立研究组呈现；公司注册完成后，可在 founder 区与 footer 补一行隶属说明。
+-->
+<style>
+:root{
+  --paper:#fbf8f2;
+  --card:#ffffff;
+  --ink:#2b2320;
+  --ink-2:#5c514a;
+  --ink-3:#9a8d84;
+  --line:#e9e2d8;
+  --accent:#c2410c;
+  --accent-soft:#fdf1e8;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:15.5px;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--accent-soft);color:var(--accent)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+
+.topbar{
+  max-width:880px;margin:0 auto;padding:22px 28px 0;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
+.brand svg{width:20px;height:20px;fill:var(--accent)}
+.lang-btn{
+  font-family:inherit;font-size:12.5px;color:var(--ink-2);
+  border:1px solid var(--line);border-radius:999px;background:var(--card);
+  padding:4px 14px;cursor:pointer;white-space:nowrap;
+  transition:color .18s ease,border-color .18s ease;
+}
+.lang-btn:hover{color:var(--accent);border-color:var(--accent)}
+
+.wrap{max-width:880px;margin:0 auto;padding:0 28px}
+
+/* ---------- Hero ---------- */
+.hero{padding:72px 0 56px;text-align:center}
+.hero .mark svg{width:52px;height:52px;fill:var(--accent)}
+.hero h1{font-family:var(--serif);font-size:44px;font-weight:700;letter-spacing:.01em;line-height:1.25;margin-top:18px}
+.hero .zh-name{font-family:var(--serif);font-size:19px;color:var(--ink-3);margin-top:8px;letter-spacing:.24em}
+.hero .tagline{font-size:16.5px;color:var(--ink-2);margin-top:22px;max-width:56ch;margin-left:auto;margin-right:auto}
+.hero .rule{width:56px;height:2px;background:var(--accent);margin:34px auto 0}
+
+/* ---------- Sections ---------- */
+.sec{padding:44px 0}
+.sec + .sec{border-top:1px solid var(--line)}
+.sec h2{font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:26px}
+
+/* 方向卡片 */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:22px 24px;transition:box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{border-color:#dccfc0;box-shadow:0 6px 22px rgba(120,80,40,.07)}
+.card .no{font-family:var(--serif);font-size:13px;color:var(--ink-3);letter-spacing:.12em}
+.card h3{font-family:var(--serif);font-size:19px;font-weight:700;margin:6px 0 8px}
+.card p{font-size:14px;color:var(--ink-2);line-height:1.75}
+
+/* 负责人 */
+.founder{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 28px}
+.founder .avatar{
+  flex:0 0 64px;height:64px;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:24px;font-weight:700;
+}
+.founder .who h3{font-family:var(--serif);font-size:20px;font-weight:700}
+.founder .who .role{font-size:13.5px;color:var(--ink-3);margin-top:2px}
+.founder .who p{font-size:14.5px;color:var(--ink-2);margin-top:10px}
+
+/* 链接区 */
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.links a{
+  font-size:14px;color:var(--ink-2);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:7px 18px;
+  transition:color .18s ease,border-color .18s ease;
+}
+.links a:hover{color:var(--accent);border-color:var(--accent)}
+
+.footer{border-top:1px solid var(--line);margin-top:20px;padding:26px 0 40px;text-align:center}
+.footer p{font-size:12.5px;color:var(--ink-3)}
+
+@media (max-width:640px){
+  .hero{padding:52px 0 40px}
+  .hero h1{font-size:33px}
+  .grid{grid-template-columns:1fr}
+  .founder{flex-direction:column;gap:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 22 C30 2 2 14 8 40 C12 60 34 62 50 50 C66 62 88 60 92 40 C98 14 70 2 50 22 C30 42 20 58 28 74 C36 88 50 78 50 62 C50 78 64 88 72 74 C80 58 70 42 50 22 Z"/></svg><span data-i18n="brand">Dipsyche Lab</span></span>
+  <button class="lang-btn" id="langBtn" type="button">中文</button>
+</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 22 C30 2 2 14 8 40 C12 60 34 62 50 50 C66 62 88 60 92 40 C98 14 70 2 50 22 C30 42 20 58 28 74 C36 88 50 78 50 62 C50 78 64 88 72 74 C80 58 70 42 50 22 Z"/></svg></div>
+    <h1 data-i18n="hero_title">Dipsyche Lab</h1>
+    <p class="zh-name" data-i18n="hero_zh">蝶元实验室</p>
+    <p class="tagline" data-i18n="hero_tag">An independent AI research group exploring the frontiers of machine intelligence.</p>
+    <div class="rule"></div>
+  </header>
+
+  <section class="sec" id="research">
+    <h2 data-i18n="research_title">Research</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="no">01</span>
+        <h3 data-i18n="r1_h">Model Architectures</h3>
+        <p data-i18n="r1_p">Exploring neural architectures beyond today's mainstream designs — sequence modeling, attention alternatives, and efficient hybrid structures.</p>
+      </div>
+      <div class="card">
+        <span class="no">02</span>
+        <h3 data-i18n="r2_h">Metacognition</h3>
+        <p data-i18n="r2_p">Making models aware of what they know: confidence estimation, self-audited evaluation, and reflective reasoning loops.</p>
+      </div>
+      <div class="card">
+        <span class="no">03</span>
+        <h3 data-i18n="r3_h">Self-Evolving Systems</h3>
+        <p data-i18n="r3_p">AI systems that improve themselves — instruction tuning, agent pipelines, and autonomous experimentation loops.</p>
+      </div>
+      <div class="card">
+        <span class="no">04</span>
+        <h3 data-i18n="r4_h">Spiking Neural Networks</h3>
+        <p data-i18n="r4_p">Brain-inspired, event-driven computation pursuing low-power intelligence on constrained hardware.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="people">
+    <h2 data-i18n="people_title">People</h2>
+    <div class="founder">
+      <div class="avatar">S</div>
+      <div class="who">
+        <h3 data-i18n="p_name">Shutong Hou</h3>
+        <p class="role" data-i18n="p_role">Founder &amp; Principal · Undergraduate, College of Software, Shanxi Agricultural University</p>
+        <p data-i18n="p_bio">Founded Dipsyche Lab in 2026. Works on large language models and their applications — from model architecture and instruction tuning to agentic systems — with published and in-review papers spanning AI and plant science.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <h2 data-i18n="contact_title">Connect</h2>
+    <div class="links">
+      <a id="mailLink" href="#" data-u="praxel.cn" data-d="gmail.com">praxel (dot) cn (at) gmail (dot) com</a>
+      <a href="https://github.com/dipsyche" target="_blank" rel="noopener noreferrer" data-i18n="c_github">GitHub</a>
+      <a href="https://shutong-hou.github.io/" target="_blank" rel="noopener noreferrer" data-i18n="c_home">Principal's Homepage ↗</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p data-i18n="footer">© <span id="year">2026</span> Dipsyche Lab · 蝶元实验室</p>
+  </footer>
+
+</div>
+
+<script>
+/* ============ 中英切换：默认英文，不持久化；#zh 直达中文 ============ */
+var I18N = {
+  en: {
+    brand: "Dipsyche Lab",
+    hero_title: "Dipsyche Lab",
+    hero_zh: "蝶元实验室",
+    hero_tag: "An independent AI research group exploring the frontiers of machine intelligence.",
+    research_title: "Research",
+    r1_h: "Model Architectures",
+    r1_p: "Exploring neural architectures beyond today's mainstream designs — sequence modeling, attention alternatives, and efficient hybrid structures.",
+    r2_h: "Metacognition",
+    r2_p: "Making models aware of what they know: confidence estimation, self-audited evaluation, and reflective reasoning loops.",
+    r3_h: "Self-Evolving Systems",
+    r3_p: "AI systems that improve themselves — instruction tuning, agent pipelines, and autonomous experimentation loops.",
+    r4_h: "Spiking Neural Networks",
+    r4_p: "Brain-inspired, event-driven computation pursuing low-power intelligence on constrained hardware.",
+    people_title: "People",
+    p_name: "Shutong Hou",
+    p_role: "Founder & Principal · Undergraduate, College of Software, Shanxi Agricultural University",
+    p_bio: "Founded Dipsyche Lab in 2026. Works on large language models and their applications — from model architecture and instruction tuning to agentic systems — with published and in-review papers spanning AI and plant science.",
+    contact_title: "Connect",
+    c_github: "GitHub",
+    c_home: "Principal's Homepage ↗",
+    footer: "© <span id=\"year\">2026</span> Dipsyche Lab · 蝶元实验室",
+    lang_btn: "中文"
+  },
+  zh: {
+    brand: "蝶元实验室",
+    hero_title: "Dipsyche Lab",
+    hero_zh: "蝶元实验室",
+    hero_tag: "一个独立 AI 研究组，探索机器智能的前沿。",
+    research_title: "研究方向",
+    r1_h: "模型架构",
+    r1_p: "探索超越当前主流范式的神经架构——序列建模、注意力替代方案与高效混合结构。",
+    r2_h: "元认知",
+    r2_p: "让模型知道自己知道什么：置信度估计、留出自审评估与反思式推理回路。",
+    r3_h: "自进化系统",
+    r3_p: "能够自我改进的 AI 系统——指令微调、智能体流水线与自主实验循环。",
+    r4_h: "脉冲神经网络",
+    r4_p: "类脑事件驱动计算，追求受限硬件上的低功耗智能。",
+    people_title: "成员",
+    p_name: "侯抒彤",
+    p_role: "创始人兼负责人 · 山西农业大学软件学院本科生",
+    p_bio: "2026 年创立蝶元实验室。研究聚焦大语言模型及其应用——从模型架构、指令微调到智能体系统，已发表与在审论文覆盖 AI 与植物科学交叉方向。",
+    contact_title: "联系",
+    c_github: "GitHub",
+    c_home: "负责人个人主页 ↗",
+    footer: "© <span id=\"year\">2026</span> 蝶元实验室 · Dipsyche Lab",
+    lang_btn: "EN"
+  }
+};
+var lang = "en";
+function applyLang() {
+  var dict = I18N[lang];
+  var els = document.querySelectorAll("[data-i18n]");
+  for (var i = 0; i < els.length; i++) {
+    var k = els[i].getAttribute("data-i18n");
+    if (dict[k] !== undefined) els[i].innerHTML = dict[k];
+  }
+  document.documentElement.lang = lang;
+  document.getElementById("langBtn").textContent = dict.lang_btn;
+}
+document.getElementById("langBtn").addEventListener("click", function () {
+  lang = lang === "en" ? "zh" : "en";
+  applyLang();
+});
+if (location.hash === "#zh") { lang = "zh"; applyLang(); }
+
+/* 邮箱防爬：源码不出现 mailto 明文，运行时拼出真实地址 */
+(function () {
+  var m = document.getElementById("mailLink");
+  if (m) m.href = "mailto:" + m.getAttribute("data-u") + "@" + m.getAttribute("data-d");
+})();
+</script>
+</body>
+</html>
