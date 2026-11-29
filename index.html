@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dipsyche Lab · 蝶元实验室</title>
 <meta name="description" content="Dipsyche Lab (蝶元实验室) — an independent AI research group exploring model architectures, metacognition, self-evolving systems and spiking neural networks.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 22 C30 2 2 14 8 40 C12 60 34 62 50 50 C66 62 88 60 92 40 C98 14 70 2 50 22 C30 42 20 58 28 74 C36 88 50 78 50 62 C50 78 64 88 72 74 C80 58 70 42 50 22 Z' fill='%23c2410c'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="logo-p3-180.png">
 <meta property="og:title" content="Dipsyche Lab · 蝶元实验室">
 <meta property="og:description" content="An independent AI research group exploring the frontiers of machine intelligence.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dipsyche.github.io/">
+<meta property="og:image" content="logo-p3-180.png">
 <!--
   蝶元实验室站点：与个人主页刻意区分风格。
   - 暖纸底色 + 衬线标题 + 居中单栏 + 方向卡片；仅亮色，无主题切换。
@@ -18,14 +20,14 @@
 -->
 <style>
 :root{
-  --paper:#fbf8f2;
+  --paper:#f7f4ee;
   --card:#ffffff;
-  --ink:#2b2320;
-  --ink-2:#5c514a;
-  --ink-3:#9a8d84;
-  --line:#e9e2d8;
-  --accent:#c2410c;
-  --accent-soft:#fdf1e8;
+  --ink:#1c2a3a;
+  --ink-2:#4e5a6a;
+  --ink-3:#8b939f;
+  --line:#e5e0d6;
+  --accent:#ba7641;
+  --accent-soft:#f7efe6;
   --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
 }
@@ -48,7 +50,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   display:flex;align-items:center;justify-content:space-between;gap:16px;
 }
 .brand{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
-.brand svg{width:20px;height:20px;fill:var(--accent)}
+.brand img{width:21px;height:21px;display:block}
 .lang-btn{
   font-family:inherit;font-size:12.5px;color:var(--ink-2);
   border:1px solid var(--line);border-radius:999px;background:var(--card);
@@ -61,7 +63,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
 /* ---------- Hero ---------- */
 .hero{padding:72px 0 56px;text-align:center}
-.hero .mark svg{width:52px;height:52px;fill:var(--accent)}
+.hero .mark img{width:68px;height:auto;display:block;margin:0 auto}
 .hero h1{font-family:var(--serif);font-size:44px;font-weight:700;letter-spacing:.01em;line-height:1.25;margin-top:18px}
 .hero .zh-name{font-family:var(--serif);font-size:19px;color:var(--ink-3);margin-top:8px;letter-spacing:.24em}
 .hero .tagline{font-size:16.5px;color:var(--ink-2);margin-top:22px;max-width:56ch;margin-left:auto;margin-right:auto}
@@ -78,7 +80,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   background:var(--card);border:1px solid var(--line);border-radius:12px;
   padding:22px 24px;transition:box-shadow .2s ease,border-color .2s ease;
 }
-.card:hover{border-color:#dccfc0;box-shadow:0 6px 22px rgba(120,80,40,.07)}
+.card:hover{border-color:#dcd4c8;box-shadow:0 6px 22px rgba(28,42,58,.06)}
 .card .no{font-family:var(--serif);font-size:13px;color:var(--ink-3);letter-spacing:.12em}
 .card h3{font-family:var(--serif);font-size:19px;font-weight:700;margin:6px 0 8px}
 .card p{font-size:14px;color:var(--ink-2);line-height:1.75}
@@ -118,14 +120,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <body>
 
 <div class="topbar">
-  <span class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 22 C30 2 2 14 8 40 C12 60 34 62 50 50 C66 62 88 60 92 40 C98 14 70 2 50 22 C30 42 20 58 28 74 C36 88 50 78 50 62 C50 78 64 88 72 74 C80 58 70 42 50 22 Z"/></svg><span data-i18n="brand">Dipsyche Lab</span></span>
+  <span class="brand"><img src="logo-p3.png" alt=""><span data-i18n="brand">Dipsyche Lab</span></span>
   <button class="lang-btn" id="langBtn" type="button">中文</button>
 </div>
 
 <div class="wrap">
 
   <header class="hero">
-    <div class="mark"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 22 C30 2 2 14 8 40 C12 60 34 62 50 50 C66 62 88 60 92 40 C98 14 70 2 50 22 C30 42 20 58 28 74 C36 88 50 78 50 62 C50 78 64 88 72 74 C80 58 70 42 50 22 Z"/></svg></div>
+    <div class="mark"><img src="logo-p3.png" alt="Dipsyche Lab mark"></div>
     <h1 data-i18n="hero_title">Dipsyche Lab</h1>
     <p class="zh-name" data-i18n="hero_zh">蝶元实验室</p>
     <p class="tagline" data-i18n="hero_tag">An independent AI research group exploring the frontiers of machine intelligence.</p>
